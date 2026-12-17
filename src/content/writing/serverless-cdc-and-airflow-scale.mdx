@@ -1,0 +1,28 @@
+---
+title: "Serverless CDC and Horizontal Airflow Scaling on GCP"
+description: "Architectural patterns from building custom Hive-partitioned Python CDC pipelines and scaling Apache Airflow with the Kubernetes Executor."
+publishedAt: 2026-02-18
+accent: "teal"
+tags:
+  - "GCP"
+  - "Airflow"
+  - "CDC"
+  - "Kubernetes"
+draft: false
+---
+
+Public digital infrastructure connects heterogeneous operational databases across ministries and agencies, which means ingestion cannot rely on a single rigid schedule or a monolithic worker pool.
+
+## Why custom Hive partitioning matters for serverless CDC
+
+When serverless Python CDC jobs land incremental snapshots onto cloud object storage, partition layout determines both query speed and downstream backfill safety. Designing explicit Hive-style partitioning rules keeps incremental partitions isolated, prevents small-file sprawl during bursts, and makes deterministic reprocessing straightforward.
+
+## Scaling Airflow with the Kubernetes Executor
+
+Traditional static worker pools either sit idle between batches or starve urgent tasks during peak ingestion windows. Moving **Apache Airflow** onto the **Kubernetes Executor** gave each task isolated compute and dependency boundaries:
+
+1. **Right-sized task pods**: Lightweight housekeeping jobs and heavy ingestion tasks no longer compete for the same worker memory.
+2. **Horizontal elasticity**: Worker capacity scales directly with queued DAG demand on Kubernetes.
+3. **Predictable maintenance**: Automated database housekeeping runs on a quiet, repeatable cadence alongside core pipelines.
+
+When ingestion, orchestration, and legacy Data APIs serving over 1 TB/day share clear operational boundaries, reliability stops depending on heroics.

@@ -1,0 +1,40 @@
+---
+title: "Memoar — Local Progressive RAG Lab"
+shortLabel: "Memoar"
+tagline: "Framework-free progressive RAG engine running 100% locally with zero API keys, packaged with uv."
+summary: "A progressive retrieval-augmented generation lab running completely locally without external API keys—implementing hybrid search, reranking, query transformations, corrective RAG, local MCP stdio server support, and RAGBench evaluation."
+year: "2026"
+status: "Open source"
+impact: "100% local · Zero API keys · MCP + RAGBench"
+accent: "vermilion"
+order: 2
+highlights:
+  - "Architected as a framework-free Python package managed with uv, running 100% locally with zero API keys."
+  - "Implemented Hybrid Search (BM25 + Dense Embeddings), RRF & Cross-Encoder Reranking, and Conversational Memory."
+  - "Built Query Transformations (HyDE, Multi-Query, Decomposition), Self-Query Filtering, Hierarchical/Contextual RAG, and Corrective/Self-RAG."
+  - "Exposed a local MCP stdio server alongside RAGBench evaluation routines and interactive CLI workflows."
+stack:
+  - "Python"
+  - "uv"
+  - "BM25 + Dense"
+  - "MCP stdio"
+  - "RAGBench"
+repoUrl: "https://github.com/fzrvic"
+---
+
+## Framework-free retrieval from first principles
+
+Most RAG tutorials wrap everything behind opaque orchestration frameworks and cloud API keys. **Memoar** was built from scratch in Python to make every retrieval stage transparent, measurable, and completely runnable offline.
+
+## Progressive retrieval capabilities
+
+Memoar layers retrieval techniques progressively so each stage can be studied, benchmarked, and composed cleanly:
+
+- **Hybrid Search & Reranking**: Combines lexical **BM25** matching with **Dense Embeddings**, fused via **Reciprocal Rank Fusion (RRF)** and refined through **Cross-Encoder Reranking**.
+- **Query Intelligence & Memory**: Supports **Conversational Memory**, **HyDE (Hypothetical Document Embeddings)**, **Multi-Query expansion**, **Query Decomposition**, and **Self-Query Metadata Filtering**.
+- **Contextual & Self-Checking Loops**: Implements **Hierarchical / Contextual RAG** alongside **Corrective RAG (CRAG)** and **Self-RAG** grading passes.
+
+## Agent integration & evaluation
+
+- **Local MCP stdio server**: Exposes retrieval and knowledge-base operations directly over Model Context Protocol (`stdio`) for seamless AI agent integration.
+- **Benchmarking & CLI**: Ships interactive CLI workflows and automated **RAGBench** evaluation routines so retrieval quality changes can be measured locally before shipping.

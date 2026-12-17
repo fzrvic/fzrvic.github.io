@@ -1,0 +1,43 @@
+---
+title: "Portia — Mini Data Warehouse"
+shortLabel: "Portia"
+tagline: "Personal-scale data warehouse powered by DuckLake, S3-compatible storage, DuckDB, dbt, and MCP."
+summary: "Designed for personal users and small organizations to organize, manage, and analyze data with minimal operational overhead—combining a DuckLake S3 object lakehouse, DuckDB in-process query engine, dbt transformations, and AI agent integration via MCP."
+year: "2026"
+status: "Open source"
+impact: "DuckLake + S3 · DuckDB in-process · MCP AI-ready"
+accent: "teal"
+order: 1
+highlights:
+  - "Built a personal-scale lakehouse architecture utilizing DuckLake over S3-compatible object storage."
+  - "Embedded DuckDB as an in-process analytical query engine for fast, serverless SQL execution."
+  - "Integrated dbt for modular transformations, analytics engineering workflows, and data quality tests."
+  - "Exposed Model Context Protocol (MCP) tools so AI agents like Claude and Antigravity can run end-to-end data operations."
+stack:
+  - "DuckLake"
+  - "DuckDB"
+  - "S3 Storage"
+  - "dbt"
+  - "MCP"
+  - "Python"
+repoUrl: "https://github.com/fzrvic"
+---
+
+## Why build a personal-scale data warehouse?
+
+Enterprise data warehouses assume dedicated platform teams, always-on compute clusters, and complex IAM scaffolding. For individual practitioners and small organizations, that operational weight gets in the way of simply organizing and analyzing data cleanly.
+
+**Portia** brings modern lakehouse engineering down to personal scale without sacrificing real architectural discipline.
+
+## Core architecture
+
+- **Object-store lakehouse layer**: Uses **DuckLake** backed by **S3-compatible storage** so datasets stay portable, versioned, and decoupled from local disk state.
+- **In-process analytical engine**: Uses **DuckDB** directly in-process for fast, serverless SQL processing and exploratory querying without standing up a separate warehouse cluster.
+- **Modular analytics engineering**: Integrates **dbt (data build tool)** to structure SQL models, enforce schema and quality tests, and maintain clear transformation lineage.
+- **Agent-native operations via MCP**: Exposes **Model Context Protocol (MCP)** endpoints so AI assistants including Claude and Antigravity can inspect schemas, run transformations, and query datasets safely end-to-end.
+
+## Design principles
+
+1. **Zero cluster tax**: Analytical speed comes from vectorized in-process execution over open storage rather than idle cloud compute.
+2. **Tested transformations**: Even small datasets deserve version-controlled dbt models and automated quality checks.
+3. **Human and agent ergonomics**: Both the web application and MCP interface share the same underlying contracts and workspace boundaries.

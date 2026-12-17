@@ -1,0 +1,100 @@
+/* Esoteric Ebb (Norvik Painted Folio) Design Tokens — Single Source of Truth */
+:root {
+  /* Surfaces & Neutrals */
+  --bg-norvik: #1B1E23;
+  --bg-clay: #24282E;
+  --bg-clay-hover: #2C3139;
+  --bg-folio: #F2EAD8;
+  --bg-folio-paper: #FAF4E8;
+  --bg-code: #14171B;
+
+  /* Ink & Contrast Hierarchy */
+  --ink-dark: #101215;
+  --ink-folio: #1D1B18;
+  --ink-folio-muted: #3B3732;
+  --ink-cream: #F2EAD8;
+  --ink-bright: #F6EFE0;
+  --ink-prose: #DDD6C7;
+  --ink-muted: #CFCBC0;
+  --ink-soft: #A9ABB0;
+
+  /* Borders */
+  --border-subtle: rgba(242, 234, 216, 0.14);
+  --border-folio: rgba(29, 27, 24, 0.22);
+
+  /* Electric Arcane & Poster Accents */
+  --accent-teal: #1CD4B8;
+  --accent-vermilion: #EE5336;
+  --accent-ochre: #E6B43C;
+  --accent-cobalt: #3D7BF2;
+  --accent-vermilion-ink: #B83B24;
+  --accent-teal-ink: #0D6E5F;
+  --accent-ochre-ink: #7A540C;
+  --accent-cobalt-ink: #1D4CB3;
+
+  /* Soft Washes (Dark Canvas) */
+  --wash-teal: rgba(28, 212, 184, 0.13);
+  --wash-vermilion: rgba(238, 83, 54, 0.16);
+  --wash-ochre: rgba(230, 180, 60, 0.14);
+  --wash-cobalt: rgba(61, 123, 242, 0.16);
+
+  --border-teal: rgba(28, 212, 184, 0.45);
+  --border-vermilion: rgba(238, 83, 54, 0.50);
+  --border-ochre: rgba(230, 180, 60, 0.45);
+  --border-cobalt: rgba(61, 123, 242, 0.48);
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Hard Comic-Ink Shadows */
+  --shadow-ink: 5px 5px 0 var(--ink-dark);
+  --shadow-ink-sm: 4px 4px 0 var(--ink-dark);
+  --shadow-vermilion: 5px 5px 0 var(--accent-vermilion);
+  --shadow-teal: 5px 5px 0 var(--accent-teal);
+  --shadow-ochre: 4px 4px 0 var(--accent-ochre);
+
+  /* Motion */
+  --ease-folio: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hand-Painted Norvik Texture Overlay */
+.tex-painted {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='e'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23e)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.ebb-panel {
+  background-color: var(--bg-clay);
+  border: 2px solid var(--ink-dark);
+  box-shadow: var(--shadow-ink);
+}
+
+.ebb-panel-sm {
+  background-color: var(--bg-clay);
+  border: 2px solid var(--ink-dark);
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.ebb-panel-vermilion {
+  background-color: var(--bg-clay);
+  border: 2px solid var(--ink-dark);
+  box-shadow: var(--shadow-vermilion);
+}
+
+.ebb-panel-teal {
+  background-color: var(--bg-clay);
+  border: 2px solid var(--ink-dark);
+  box-shadow: var(--shadow-teal);
+}
+
+.ebb-folio {
+  background-color: var(--bg-folio);
+  color: var(--ink-folio);
+  border: 2px solid var(--ink-dark);
+  box-shadow: var(--shadow-teal);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

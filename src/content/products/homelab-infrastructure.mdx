@@ -1,0 +1,31 @@
+---
+title: "Homelab Infrastructure"
+shortLabel: "Homelab"
+tagline: "Multi-node Kubernetes cluster lab comparing manual kubeadm bootstrap with declarative KubeOne."
+summary: "Configured and operated multi-node Kubernetes clusters across virtual machines using contrasting provisioning workflows—benchmarking hands-on kubeadm cluster assembly against automated declarative deployments via KubeOne."
+year: "2025"
+status: "Active lab"
+impact: "Multi-node K8s · kubeadm vs KubeOne"
+accent: "ochre"
+order: 3
+highlights:
+  - "Provisioned multi-node Kubernetes control-plane and worker topologies across virtual machines."
+  - "Built clusters step-by-step via kubeadm to validate networking, certificate lifecycle, and control-plane mechanics."
+  - "Automated repeatable cluster provisioning and upgrades declaratively with KubeOne."
+stack:
+  - "Kubernetes"
+  - "kubeadm"
+  - "KubeOne"
+  - "Linux VMs"
+  - "Docker"
+repoUrl: "https://github.com/fzrvic"
+---
+
+## Learning cluster internals before automating them
+
+Running production workloads on Google Kubernetes Engine (GKE) is much smoother when you understand every moving part beneath the managed control plane. This homelab focuses on building and operating multi-node Kubernetes clusters directly on Linux VMs.
+
+## Two complementary provisioning paths
+
+- **Manual bootstrap with `kubeadm`**: Assembled multi-node clusters from base VM images, configuring container runtimes, CNI networking, control-plane initialization, and node joins explicitly.
+- **Declarative lifecycle with `KubeOne`**: Automated cluster creation, configuration consistency, and repeatable upgrades through declarative cluster manifests—measuring operational trade-offs against manual setup.

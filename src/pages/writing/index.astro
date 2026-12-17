@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ACCENTS } from '../../lib/accents';
+import { SITE } from '../../lib/site';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+
+const dateFmt = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: '2-digit',
+});
+---
+
+<BaseLayout
+  title={`Engineering Writing — ${SITE.author}`}
+  description="Engineering essays on serverless GCP CDC pipelines, Kafka ESB refactoring, local-first warehouses, and progressive RAG."
+>
+  <section class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 space-y-6">
+    <div class="ebb-panel p-6 sm:p-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl space-y-2.5">
+        <span class="inline-block bg-vermilion px-2.5 py-0.5 text-xs font-bold text-white">
+          Engineering Writing
+        </span>
+        <h1 class="font-display text-3xl font-bold leading-tight text-ink-bright sm:text-4xl">
+          Notes on data platforms, streaming reliability, and local AI tooling.
+        </h1>
+        <p class="text-sm leading-relaxed text-ink-muted">
+          Field lessons drawn from production data infrastructure at Govtech Indonesia and Gojek alongside open personal projects like Portia and Memoar.
+        </p>
+      </div>
+
+      <a href="/rss.xml" class="ebb-btn-primary">
+        RSS Feed &nearr;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        posts.map((post) => {
+          const token = ACCENTS[post.data.accent];
+          return (
+            <article class="ebb-panel-sm flex flex-col justify-between gap-4 p-5">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <time
+                    datetime={post.data.publishedAt.toISOString()}
+                    class="tabular text-xs font-bold"
+                    style={`color: ${token.onDark};`}
+                  >
+                    {dateFmt.format(post.data.publishedAt)}
+                  </time>
+                </div>
+                <h2 class="font-display text-xl font-bold leading-snug text-ink-bright">
+                  <a
+                    href={`/writing/${post.id}`}
+                    class="text-ink-bright no-underline transition-colors hover:text-teal"
+                  >
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="text-xs leading-relaxed text-ink-muted">
+                  {post.data.description}
+                </p>
+              </div>
+
+              <div class="space-y-3 border-t border-subtle pt-3">
+                {post.data.tags.length > 0 && (
+                  <div class="flex flex-wrap gap-1.5">
+                    {post.data.tags.map((tag) => (
+                      <span class="border border-subtle bg-norvik px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <a href={`/writing/${post.id}`} class="ebb-link inline-block text-xs">
+                  Read article &rarr;
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

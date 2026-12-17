@@ -1,0 +1,50 @@
+[
+  {
+    "id": "data-platforms",
+    "name": "Data Platform & Lakehouse Architecture",
+    "domain": "Architecture",
+    "accent": "teal",
+    "metric": ">1 TB/day scale",
+    "summary": "Designing terabyte-scale data warehouses, open lakehouse storage layers, and self-serve Data APIs built for durability and predictable cost.",
+    "proofPoints": [
+      "Supported Data APIs serving millions of daily requests & >1 TB/day transfer at Govtech Indonesia",
+      "Built Portia mini data warehouse with DuckLake, S3 storage, DuckDB, dbt, and MCP"
+    ]
+  },
+  {
+    "id": "streaming-cdc",
+    "name": "Streaming, CDC & Orchestration",
+    "domain": "Pipelines",
+    "accent": "vermilion",
+    "metric": "100s of pipelines",
+    "summary": "Engineering resilient batch and streaming pipelines across Apache Kafka, GCP serverless CDC, Spark on Dataproc, and horizontally scaled Airflow.",
+    "proofPoints": [
+      "Migrated hundreds of Kafka ESB streams into an optimized Java framework at Gojek",
+      "Scaled Apache Airflow with Kubernetes Executor & custom Hive-partitioned GCP CDC"
+    ]
+  },
+  {
+    "id": "backend-craft",
+    "name": "Backend Services & Quality Systems",
+    "domain": "Engineering",
+    "accent": "ochre",
+    "metric": "Go · Java · Python",
+    "summary": "Building automated data quality auditing, high-throughput backend APIs, and cross-stack incident diagnostics with disciplined CI/CD workflows.",
+    "proofPoints": [
+      "Built Go + PostgreSQL + Kubernetes data quality auditing services",
+      "Cut CI/CD release cycles from 3–4 weeks to 2 weeks via PR reviews & refactoring"
+    ]
+  },
+  {
+    "id": "k8s-gitops-ai",
+    "name": "Kubernetes, IaC & Local AI Tooling",
+    "domain": "Infrastructure & AI",
+    "accent": "cobalt",
+    "metric": "GKE · FluxCD · MCP",
+    "summary": "Automating multi-cluster infrastructure via IaC and GitOps while building framework-free local RAG engines and MCP server integrations.",
+    "proofPoints": [
+      "Managed 2 K8s clusters + Docker via Pulumi, OpenTofu, FluxCD, KubeOne & kubeadm",
+      "Built Memoar local progressive RAG lab with hybrid search, CRAG, RAGBench & MCP stdio"
+    ]
+  }
+]

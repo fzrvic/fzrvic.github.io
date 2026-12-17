@@ -1,0 +1,58 @@
+---
+import { SITE } from '../../lib/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href.startsWith('/#')) return false;
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="mx-auto w-full max-w-5xl px-4 pt-6 sm:px-6">
+  <div class="ebb-panel-sm flex flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 py-3">
+    <a
+      href="/"
+      class="group inline-flex items-center gap-3 text-ink-bright no-underline"
+      aria-label={`${SITE.author} — Home`}
+    >
+      <span
+        class="h-3 w-3 shrink-0 rounded-full bg-teal shadow-[0_0_10px_#1CD4B8] transition-transform duration-150 group-hover:scale-110"
+        aria-hidden="true"
+      ></span>
+      <span class="font-display text-lg font-bold leading-tight">
+        {SITE.wordmark}
+      </span>
+      <span class="hidden text-xs text-ink-soft sm:inline">
+        {SITE.role} &middot; {SITE.location}
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="flex flex-wrap items-center gap-1.5">
+      {
+        SITE.navLinks.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'border px-2.5 py-1 text-xs font-bold no-underline transition-colors',
+                active
+                  ? 'border-ink-dark bg-folio text-ink-folio'
+                  : 'border-teal/40 bg-teal/10 text-teal hover:border-teal hover:bg-teal/20',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>

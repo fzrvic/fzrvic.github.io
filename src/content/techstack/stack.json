@@ -1,0 +1,82 @@
+[
+  {
+    "id": "go-java",
+    "name": "Go & Java",
+    "category": "Languages",
+    "accent": "teal",
+    "years": "8+ yrs",
+    "summary": "Primary systems and streaming languages—Go for automated data quality backends and services; Java and Scala/Akka for high-throughput Kafka ESB pipelines.",
+    "skills": ["Go (Golang)", "Java", "Scala", "Akka"],
+    "usedIn": ["Gojek Data Engineer", "Gojek Product Engineer"]
+  },
+  {
+    "id": "python-sql",
+    "name": "Python & SQL",
+    "category": "Languages",
+    "accent": "vermilion",
+    "years": "8+ yrs",
+    "summary": "Serverless GCP CDC pipelines, Airflow DAG orchestration, dbt transformations, local RAG packages, and analytical SQL modeling.",
+    "skills": ["Python", "SQL", "JavaScript", "uv"],
+    "usedIn": ["Govtech Indonesia", "Portia", "Memoar"]
+  },
+  {
+    "id": "gcp",
+    "name": "Google Cloud Platform",
+    "category": "Cloud (GCP)",
+    "accent": "ochre",
+    "years": "7+ yrs",
+    "summary": "Production cloud infrastructure spanning BigQuery, Cloud Storage, GKE, Dataflow, Datastream, and Dataproc for terabyte-scale workloads.",
+    "skills": ["BigQuery", "Cloud Storage", "GKE", "Dataflow", "Datastream", "Dataproc"],
+    "usedIn": ["Govtech Indonesia", "Gojek Data Engineer", "Gojek BI Data Engineer"]
+  },
+  {
+    "id": "streaming-orchestration",
+    "name": "Kafka, Airflow & Spark",
+    "category": "Data Engines",
+    "accent": "cobalt",
+    "years": "7+ yrs",
+    "summary": "Real-time event backbones, horizontally scaled Kubernetes-Executor Airflow orchestration, Spark batch ETL, and Beam stream processing.",
+    "skills": ["Apache Kafka", "Apache Airflow", "Apache Spark", "Apache Beam"],
+    "usedIn": ["Govtech Indonesia", "Gojek Data Engineer", "Gojek BI Data Engineer"]
+  },
+  {
+    "id": "lakehouse-analytics",
+    "name": "DuckDB, Iceberg & Arrow",
+    "category": "Lakehouse & Analytics",
+    "accent": "teal",
+    "years": "5+ yrs",
+    "summary": "Open table formats and fast in-process analytical engines—combining DuckDB, DuckLake, Delta/Iceberg, Arrow, DataFusion, Polars, and dbt.",
+    "skills": ["DuckDB", "DuckLake", "Delta Lake / Iceberg", "Apache Parquet", "Apache Arrow", "Apache DataFusion", "Polars / Pandas", "dbt"],
+    "usedIn": ["Portia", "Gojek BI Data Engineer"]
+  },
+  {
+    "id": "databases",
+    "name": "PostgreSQL, Bigtable & Redis",
+    "category": "Databases",
+    "accent": "vermilion",
+    "years": "8+ yrs",
+    "summary": "Relational stores, low-latency wide-column serving, in-memory caching, and event/search persistence across operational and analytical paths.",
+    "skills": ["PostgreSQL", "MySQL", "Bigtable", "Redis", "Elasticsearch", "EventStore DB"],
+    "usedIn": ["Govtech Indonesia", "Gojek Data Engineer", "Gojek Product Engineer"]
+  },
+  {
+    "id": "k8s-gitops",
+    "name": "Kubernetes, IaC & GitOps",
+    "category": "Infrastructure",
+    "accent": "ochre",
+    "years": "6+ yrs",
+    "summary": "Multi-node cluster provisioning (kubeadm, KubeOne, GKE), custom HPA autoscaling, Pulumi/OpenTofu IaC, FluxCD GitOps, and CI/CD.",
+    "skills": ["Kubernetes", "Docker", "Pulumi", "OpenTofu", "FluxCD", "KubeOne / kubeadm", "GitLab & GitHub CI/CD", "Linux"],
+    "usedIn": ["Govtech Indonesia", "Gojek", "Homelab", "IaC & GitOps"]
+  },
+  {
+    "id": "observability-ai",
+    "name": "Observability, CDC & MCP",
+    "category": "Architecture & AI",
+    "accent": "cobalt",
+    "years": "6+ yrs",
+    "summary": "Data modeling, CDC, quality auditing, metrics stacks (Grafana, InfluxDB, Cortex), plus local progressive RAG and MCP agent integrations.",
+    "skills": ["Grafana", "InfluxDB", "Cortex Metrics", "Data Modeling", "Data Quality", "CDC", "MCP & Local RAG"],
+    "usedIn": ["Govtech Indonesia", "Gojek", "Portia", "Memoar"]
+  }
+]

@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const experience = await getCollection('experience');
+  return experience.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ArticleLayout
+  title={`${entry.data.company} — ${entry.data.role}`}
+  description={entry.data.summary}
+  backHref="/#experience"
+  backLabel="Back to Experience"
+  eyebrow={entry.data.location}
+  metaRight={entry.data.period}
+  accent={entry.data.accent}
+  tags={entry.data.stack}
+  outcome={entry.data.companyDesc}
+>
+  <div
+    slot="before-prose"
+    class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2"
+  >
+    {
+      entry.data.projects.map((project) => (
+        <div class="border border-subtle bg-norvik p-3.5 space-y-1">
+          <div class="text-sm font-bold text-ink-bright">{project.name}</div>
+          <div class="text-xs font-bold text-teal">{project.outcome}</div>
+          <p class="text-xs leading-relaxed text-ink-muted">{project.detail}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <Content />
+</ArticleLayout>

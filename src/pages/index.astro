@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroFolio from '../components/astro/HeroFolio.astro';
+import EsotericFolio, {
+  type ProductItem,
+  type ExperienceItem,
+  type StrengthItem,
+  type TechStackItem,
+  type WritingItem,
+} from '../components/react/EsotericFolio';
+import { SITE } from '../lib/site';
+
+const rawProducts = (await getCollection('products')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const products: ProductItem[] = rawProducts.map((entry) => ({
+  slug: entry.id,
+  title: entry.data.title,
+  shortLabel: entry.data.shortLabel,
+  tagline: entry.data.tagline,
+  summary: entry.data.summary,
+  year: entry.data.year,
+  status: entry.data.status,
+  impact: entry.data.impact,
+  accent: entry.data.accent,
+  highlights: entry.data.highlights,
+  stack: entry.data.stack,
+  repoUrl: entry.data.repoUrl,
+  liveUrl: entry.data.liveUrl,
+}));
+
+const rawExperience = (await getCollection('experience')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const experience: ExperienceItem[] = rawExperience.map((entry) => ({
+  slug: entry.id,
+  company: entry.data.company,
+  companyDesc: entry.data.companyDesc,
+  role: entry.data.role,
+  period: entry.data.period,
+  location: entry.data.location,
+  summary: entry.data.summary,
+  accent: entry.data.accent,
+  projects: entry.data.projects,
+  stack: entry.data.stack,
+}));
+
+const rawStrengths = await getCollection('strengths');
+const strengths: StrengthItem[] = rawStrengths.map((entry) => ({
+  id: entry.data.id,
+  name: entry.data.name,
+  domain: entry.data.domain,
+  accent: entry.data.accent,
+  metric: entry.data.metric,
+  summary: entry.data.summary,
+  proofPoints: entry.data.proofPoints,
+}));
+
+const rawStack = await getCollection('techstack');
+const techstack: TechStackItem[] = rawStack.map((entry) => ({
+  id: entry.data.id,
+  name: entry.data.name,
+  category: entry.data.category,
+  accent: entry.data.accent,
+  years: entry.data.years,
+  summary: entry.data.summary,
+  skills: entry.data.skills,
+  usedIn: entry.data.usedIn,
+}));
+
+const dateFmt = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  year: 'numeric',
+});
+const rawWriting = (await getCollection('writing', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+const writing: WritingItem[] = rawWriting.map((entry) => ({
+  slug: entry.id,
+  title: entry.data.title,
+  description: entry.data.description,
+  dateLabel: dateFmt.format(entry.data.publishedAt),
+  accent: entry.data.accent,
+  tags: entry.data.tags,
+}));
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <HeroFolio />
+  <EsotericFolio
+    client:load
+    products={products}
+    experience={experience}
+    strengths={strengths}
+    techstack={techstack}
+    writing={writing}
+    education={SITE.education}
+    languages={[...SITE.languages]}
+  />
+</BaseLayout>

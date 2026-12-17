@@ -1,0 +1,42 @@
+---
+company: "Gojek"
+companyDesc: "Southeast Asia's leading on-demand multi-service platform for ride-hailing, digital payments, and logistics."
+role: "Data Engineer"
+period: "January 2019 – November 2022"
+location: "Jakarta, Indonesia"
+summary: "Refactored hundreds of core Kafka ESB streaming pipelines into an optimized Java framework, built Go data quality auditing services, tuned Kubernetes HPA scaling, and automated BigQuery-to-Bigtable transfers."
+accent: "vermilion"
+order: 2
+projects:
+  - name: "Kafka ESB Streaming Refactor"
+    outcome: "100s of pipelines migrated"
+    detail: "Redesigned core Kafka ESB streaming pipelines into an optimized Java framework, eliminating recurring execution stalls."
+  - name: "Data Quality & Audit Services"
+    outcome: "Go + PostgreSQL + K8s"
+    detail: "Designed and built backend services for automated data quality collection and auditing on Kubernetes."
+  - name: "Custom Kubernetes HPA Scaling"
+    outcome: "Metric-driven autoscaling"
+    detail: "Researched and implemented custom metrics for horizontal pod autoscaling (HPA) across Kubernetes clusters."
+  - name: "BigQuery to Bigtable Sync"
+    outcome: "Automated high-volume sync"
+    detail: "Engineered automated pipelines transferring high-volume analytical datasets from BigQuery into low-latency Bigtable."
+stack:
+  - "Go (Golang)"
+  - "Java"
+  - "Apache Kafka"
+  - "Kubernetes"
+  - "BigQuery"
+  - "Bigtable"
+  - "PostgreSQL"
+---
+
+## Streaming reliability and data quality at Gojek scale
+
+Across ride-hailing, digital payments, and logistics, Gojek's core **Apache Kafka ESB** streams carry high-volume operational events where pipeline stalls or silent quality drops quickly affect downstream teams.
+
+## Key engineering initiatives
+
+- **Core Kafka ESB Refactoring**: Redesigned and migrated **hundreds of legacy streaming pipelines** consuming from Apache Kafka ESB into an optimized **Java** framework, resolving execution stalls and stabilizing throughput.
+- **Automated Data Quality Services**: Designed and built backend auditing services in **Go**, backed by **PostgreSQL** and deployed on **Kubernetes**, to collect and verify data quality metrics continuously.
+- **Custom HPA Metrics**: Researched and implemented custom Kubernetes Horizontal Pod Autoscaler (HPA) metrics so streaming and service pods scale accurately with real workload pressure.
+- **BigQuery to Bigtable Pipelines**: Engineered automated, high-volume pipelines moving curated datasets from **BigQuery** to **Bigtable** for low-latency serving.

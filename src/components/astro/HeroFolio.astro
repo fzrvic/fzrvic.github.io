@@ -1,0 +1,79 @@
+---
+import { ACCENTS } from '../../lib/accents';
+import { SITE } from '../../lib/site';
+---
+
+<section class="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
+  <div class="ebb-panel p-6 sm:p-7 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-subtle pb-4">
+      <div class="inline-flex items-center gap-2.5">
+        <span
+          class="h-2.5 w-2.5 shrink-0 rounded-full bg-teal shadow-[0_0_8px_#1CD4B8]"
+          aria-hidden="true"
+        ></span>
+        <span class="text-xs font-bold text-ink-cream">
+          {SITE.role} &middot; {SITE.location}
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href={`mailto:${SITE.email}`}
+          class="border-2 border-ink-dark bg-folio px-2.5 py-1 text-xs font-bold text-ink-folio no-underline shadow-[3px_3px_0_#1CD4B8] transition-transform hover:-translate-y-0.5"
+        >
+          Email
+        </a>
+        <a
+          href="https://github.com/fzrvic"
+          target="_blank"
+          rel="noreferrer noopener"
+          class="border-2 border-ink-dark bg-norvik px-2.5 py-1 text-xs font-bold text-ink-cream no-underline transition-colors hover:border-teal hover:text-teal"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://linkedin.com/in/vicknite"
+          target="_blank"
+          rel="noreferrer noopener"
+          class="border-2 border-ink-dark bg-norvik px-2.5 py-1 text-xs font-bold text-ink-cream no-underline transition-colors hover:border-ochre hover:text-ochre"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      <h1 class="font-display text-3xl font-bold leading-[1.08] tracking-[-0.015em] text-ink-bright sm:text-4xl">
+        Designing terabyte-scale data platforms, resilient streaming pipelines, and local-first AI tools.
+      </h1>
+      <p class="max-w-[66ch] text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
+        {SITE.summary}
+      </p>
+    </div>
+
+    <!-- Signature Esoteric Ebb 3-Tier Summary (Direct / Design / Action) -->
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+      {
+        SITE.heroTiers.map((tier) => {
+          const token = ACCENTS[tier.accent];
+          return (
+            <div
+              class="border border-subtle bg-norvik p-3.5 space-y-1.5"
+              style={`border-left: 4px solid ${token.solid};`}
+            >
+              <div
+                class="text-xs font-bold"
+                style={`color: ${token.onDark};`}
+              >
+                {tier.label}
+              </div>
+              <p class="text-xs leading-relaxed text-ink-muted">
+                {tier.text}
+              </p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

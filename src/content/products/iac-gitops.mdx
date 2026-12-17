@@ -1,0 +1,31 @@
+---
+title: "Infrastructure IaC and GitOps"
+shortLabel: "IaC & GitOps"
+tagline: "Declarative multi-cluster Kubernetes and Docker delivery powered by Pulumi, OpenTofu, and FluxCD."
+summary: "Managed application deployment and infrastructure lifecycle across two distinct Kubernetes clusters and a standalone Docker environment using Pulumi, OpenTofu, and FluxCD GitOps reconciliation."
+year: "2025"
+status: "Active lab"
+impact: "2 K8s clusters + Docker · Pulumi, OpenTofu & FluxCD"
+accent: "cobalt"
+order: 4
+highlights:
+  - "Provisioned infrastructure across two distinct Kubernetes clusters and a standalone Docker host with Pulumi and OpenTofu."
+  - "Implemented FluxCD GitOps reconciliation loops for continuous delivery and automated configuration sync."
+  - "Standardized declarative manifests and secret/config boundaries across heterogeneous environments."
+stack:
+  - "Pulumi"
+  - "OpenTofu"
+  - "FluxCD"
+  - "Kubernetes"
+  - "Docker"
+repoUrl: "https://github.com/fzrvic"
+---
+
+## Reproducible infrastructure across multiple runtimes
+
+Managing multiple clusters alongside standalone container hosts quickly drifts if changes are applied imperatively. This project unifies infrastructure provisioning and application rollout under version-controlled declarations.
+
+## Key workflow layers
+
+- **Infrastructure as Code**: Uses **Pulumi** and **OpenTofu** to provision compute, networking, and cluster foundations across two separate Kubernetes clusters and a standalone Docker environment.
+- **GitOps Continuous Delivery**: Uses **FluxCD** controllers inside Kubernetes to continuously reconcile desired Git state, eliminating manual `kubectl apply` drift and keeping cluster configuration auditable.

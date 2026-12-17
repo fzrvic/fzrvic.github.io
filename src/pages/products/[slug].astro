@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => ({
+    params: { slug: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+---
+
+<ArticleLayout
+  title={product.data.title}
+  description={product.data.summary}
+  backHref="/#products"
+  backLabel="Back to Highlighted Products"
+  eyebrow={`${product.data.status} · Personal Product`}
+  metaRight={product.data.year}
+  accent={product.data.accent}
+  tags={product.data.stack}
+  outcome={product.data.impact}
+  liveUrl={product.data.liveUrl}
+  repoUrl={product.data.repoUrl}
+>
+  <div
+    slot="before-prose"
+    class="mt-6 border border-subtle bg-norvik p-4 space-y-2"
+  >
+    <div class="text-xs font-bold text-ochre">Key highlights</div>
+    <ul class="space-y-1.5 text-xs leading-relaxed text-ink-muted">
+      {
+        product.data.highlights.map((item) => (
+          <li class="flex items-start gap-2">
+            <span
+              class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
+              aria-hidden="true"
+            />
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <Content />
+</ArticleLayout>

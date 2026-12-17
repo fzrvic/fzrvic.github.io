@@ -1,0 +1,26 @@
+---
+title: "Refactoring Hundreds of Kafka ESB Pipelines Without Stalls"
+description: "Lessons from migrating legacy streaming consumers into an optimized Java framework and pairing them with Go data quality auditing."
+publishedAt: 2025-11-12
+accent: "vermilion"
+tags:
+  - "Apache Kafka"
+  - "Java"
+  - "Go"
+  - "Kubernetes"
+draft: false
+---
+
+High-throughput streaming platforms rarely fail from lack of features—they fail when hundreds of accumulated consumers drift into inconsistent retry loops, backpressure stalls, and opaque offset behavior.
+
+## Standardizing the streaming core
+
+At **Gojek**, migrating hundreds of legacy pipelines off fragile ad-hoc consumers onto a shared, optimized **Java** framework made behavior predictable across teams:
+
+- **Consistent backpressure and commit semantics** eliminated recurring execution stalls on busy Kafka ESB topics.
+- **Custom Kubernetes HPA metrics** allowed consumer deployments to scale based on real lag and throughput signals rather than static CPU averages.
+- **Automated BigQuery-to-Bigtable pipelines** bridged analytical storage and low-latency operational serving cleanly.
+
+## Treating data quality as a first-class service
+
+Rather than burying checks inside individual jobs, building a dedicated **Go + PostgreSQL + Kubernetes** auditing service turned data quality into a continuous, queryable signal across every upstream and downstream stage.

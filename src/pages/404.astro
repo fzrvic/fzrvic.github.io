@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout
+  title={`Page Not Found — ${SITE.author}`}
+  description="This route is not in the folio index."
+>
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+    <div class="ebb-panel-vermilion mx-auto max-w-xl p-6 sm:p-10 space-y-4">
+      <span class="inline-block bg-vermilion px-2.5 py-0.5 text-xs font-bold text-white">
+        404 &middot; Route Not Found
+      </span>
+      <h1 class="font-display text-3xl font-bold leading-tight text-ink-bright sm:text-4xl">
+        This folio entry does not exist.
+      </h1>
+      <p class="text-sm leading-relaxed text-ink-muted">
+        The page may have moved during the site redesign. Jump back to the main portfolio, personal products, or engineering notes below.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/" class="ebb-btn-primary">Return home</a>
+        <a href="/#products" class="ebb-btn-secondary">View products</a>
+        <a href="/writing" class="ebb-btn-secondary">Read writing</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

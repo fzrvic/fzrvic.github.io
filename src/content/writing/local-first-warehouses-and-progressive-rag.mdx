@@ -1,0 +1,22 @@
+---
+title: "Local-First Warehouses and Framework-Free Progressive RAG"
+description: "Why building Portia on DuckLake + DuckDB and Memoar with zero-API-key local RAG sharpens modern data and AI engineering."
+publishedAt: 2026-06-05
+accent: "ochre"
+tags:
+  - "DuckDB"
+  - "DuckLake"
+  - "RAG"
+  - "MCP"
+draft: false
+---
+
+Cloud data stacks and hosted AI frameworks make it effortless to start—and surprisingly hard to inspect what actually happens under the hood. Building **Portia** and **Memoar** from scratch was an exercise in stripping away unnecessary layers.
+
+## Personal-scale lakehouses with Portia
+
+Combining **DuckLake** over S3-compatible object storage with **DuckDB** as an in-process query engine and **dbt** for modular SQL testing delivers real warehouse rigor without idle cluster costs. Exposing those capabilities through **Model Context Protocol (MCP)** lets AI agents query and transform data using the same tested models humans rely on.
+
+## Transparent retrieval with Memoar
+
+In **Memoar**, implementing **Hybrid Search (BM25 + Dense Embeddings)**, **RRF & Cross-Encoder Reranking**, **HyDE / Multi-Query / Decomposition**, **Self-Query Filtering**, and **Corrective / Self-RAG** without a heavy framework makes every retrieval trade-off measurable against **RAGBench**—all 100% locally via a `uv` Python package and a local MCP `stdio` server.
