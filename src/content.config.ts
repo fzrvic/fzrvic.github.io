@@ -83,10 +83,52 @@ const writing = defineCollection({
   }),
 });
 
+const letters = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/letters' }),
+  schema: z.object({
+    company: z.string(),
+    role: z.string(),
+    location: z.string().default('Jakarta, Indonesia'),
+    headline: z.string(),
+    summary: z.string(),
+    publishedAt: z.coerce.date(),
+    accent: AccentSchema.default('teal'),
+    highlights: z
+      .array(
+        z.object({
+          label: z.string(),
+          accent: AccentSchema,
+          text: z.string(),
+        })
+      )
+      .default([]),
+    proofCards: z.array(
+      z.object({
+        title: z.string(),
+        domain: z.string(),
+        accent: AccentSchema,
+        metric: z.string(),
+        points: z.array(z.string()),
+        links: z
+          .array(
+            z.object({
+              label: z.string(),
+              href: z.string(),
+              external: z.boolean().default(false),
+            })
+          )
+          .default([]),
+      })
+    ),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   products,
   experience,
   strengths,
   techstack,
   writing,
+  letters,
 };

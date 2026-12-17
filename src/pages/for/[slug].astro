@@ -1,0 +1,232 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ACCENTS } from '../../lib/accents';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const letters = await getCollection('letters', ({ data }) => !data.draft);
+  return letters.map((letter) => ({
+    params: { slug: letter.id },
+    props: { letter },
+  }));
+}
+
+const { letter } = Astro.props;
+const { Content } = await render(letter);
+
+const headerToken = ACCENTS[letter.data.accent];
+const dateLabel = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+}).format(letter.data.publishedAt);
+---
+
+<BaseLayout
+  title={`${letter.data.role} · ${letter.data.company} — ${SITE.author}`}
+  description={letter.data.summary}
+  type="article"
+  noIndex={true}
+>
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 space-y-6">
+    <!-- Header Panel -->
+    <section class="ebb-panel p-6 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-subtle pb-4">
+        <div class="inline-flex items-center gap-2.5">
+          <span
+            class="h-2.5 w-2.5 shrink-0 rounded-full"
+            style={`background-color: ${headerToken.solid}; box-shadow: 0 0 8px ${headerToken.solid};`}
+            aria-hidden="true"
+          ></span>
+          <span class="text-xs font-bold text-ink-cream">
+            Prepared for {letter.data.company} &middot; {letter.data.role} ({letter.data.location})
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href={`mailto:${SITE.email}`}
+            class="border-2 border-ink-dark bg-folio px-2.5 py-1 text-xs font-bold text-ink-folio no-underline shadow-[3px_3px_0_#1CD4B8] transition-transform hover:-translate-y-0.5"
+          >
+            Email
+          </a>
+          <a
+            href="https://linkedin.com/in/vicknite"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="border-2 border-ink-dark bg-norvik px-2.5 py-1 text-xs font-bold text-ink-cream no-underline transition-colors hover:border-ochre hover:text-ochre"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/fzrvic"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="border-2 border-ink-dark bg-norvik px-2.5 py-1 text-xs font-bold text-ink-cream no-underline transition-colors hover:border-teal hover:text-teal"
+          >
+            GitHub
+          </a>
+          <a
+            href="/"
+            class="border-2 border-ink-dark bg-norvik px-2.5 py-1 text-xs font-bold text-teal no-underline transition-colors hover:border-teal"
+          >
+            Full Portfolio &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="font-display text-3xl font-bold leading-[1.08] tracking-[-0.015em] text-ink-bright sm:text-4xl">
+          {letter.data.headline}
+        </h1>
+        <p class="max-w-[68ch] text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
+          {letter.data.summary}
+        </p>
+      </div>
+
+      {
+        letter.data.highlights.length > 0 && (
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {letter.data.highlights.map((item) => {
+              const token = ACCENTS[item.accent];
+              return (
+                <div
+                  class="border border-subtle bg-norvik p-3.5 space-y-1.5"
+                  style={`border-left: 4px solid ${token.solid};`}
+                >
+                  <div
+                    class="text-xs font-bold"
+                    style={`color: ${token.onDark};`}
+                  >
+                    {item.label}
+                  </div>
+                  <p class="text-xs leading-relaxed text-ink-muted">
+                    {item.text}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        )
+      }
+    </section>
+
+    <!-- Cover Letter Narrative -->
+    <article class="ebb-panel p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-subtle pb-4">
+        <span class="text-xs font-bold text-teal">Cover Letter</span>
+        <span class="tabular text-xs font-bold text-ochre">{dateLabel}</span>
+      </div>
+
+      <div class="editorial-prose mt-6">
+        <Content />
+      </div>
+    </article>
+
+    <!-- Role Alignment & Verifiable Proof -->
+    <section aria-labelledby="alignment-heading" class="space-y-3.5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2
+          id="alignment-heading"
+          class="font-display text-xl font-bold text-ink-bright"
+        >
+          Role Alignment &amp; Verifiable Proof
+        </h2>
+        <span class="text-xs text-ink-soft">
+          Direct links to production case notes &amp; public source code
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {
+          letter.data.proofCards.map((card) => {
+            const token = ACCENTS[card.accent];
+            return (
+              <article class="ebb-panel-sm flex flex-col justify-between gap-4 p-5">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-3 border-b border-subtle pb-3">
+                    <div class="space-y-1">
+                      <div class="text-[11px] font-bold text-ink-soft">
+                        {card.domain}
+                      </div>
+                      <h3
+                        class="text-sm font-bold leading-snug"
+                        style={`color: ${token.onDark};`}
+                      >
+                        {card.title}
+                      </h3>
+                    </div>
+                    <span class="tabular shrink-0 text-xs font-bold text-ochre">
+                      {card.metric}
+                    </span>
+                  </div>
+
+                  <ul class="space-y-2 text-xs leading-relaxed text-ink-muted">
+                    {card.points.map((point) => (
+                      <li class="flex items-start gap-2">
+                        <span
+                          class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={`background-color: ${token.solid};`}
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {card.links.length > 0 && (
+                  <div class="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-subtle pt-3 text-xs">
+                    {card.links.map((link) => (
+                      <a
+                        href={link.href}
+                        target={link.external ? '_blank' : undefined}
+                        rel={link.external ? 'noreferrer noopener' : undefined}
+                        class="ebb-link"
+                      >
+                        {link.label}{' '}
+                        <span aria-hidden="true">
+                          {link.external ? '↗' : '→'}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="ebb-panel-sm flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
+      <div class="space-y-1">
+        <div class="font-display text-lg font-bold text-ink-bright">
+          Interested in discussing GCP architecture or past delivery?
+        </div>
+        <p class="text-xs text-ink-muted">
+          Happy to walk through any pipeline design, code repository, or trade-off in detail.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href={`mailto:${SITE.email}`} class="ebb-btn-primary">
+          Email Vicky
+        </a>
+        <a
+          href="https://linkedin.com/in/vicknite"
+          target="_blank"
+          rel="noreferrer noopener"
+          class="ebb-btn-secondary"
+        >
+          LinkedIn &nearr;
+        </a>
+        <a href="/" class="ebb-btn-secondary">
+          Explore Full Portfolio &rarr;
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

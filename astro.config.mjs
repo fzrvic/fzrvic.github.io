@@ -10,7 +10,13 @@ const SITE_URL = 'https://fzrvic.github.io';
 export default defineConfig({
   site: SITE_URL,
   output: 'static',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/for/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

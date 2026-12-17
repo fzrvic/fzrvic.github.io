@@ -21,6 +21,7 @@ interface Props {
   ogImage?: string;
   canonicalPath?: string;
   type?: 'website' | 'article';
+  noIndex?: boolean;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   ogImage = '/og-default.png',
   canonicalPath = Astro.url.pathname,
   type = 'website',
+  noIndex = false,
 } = Astro.props;
 
 const baseUrl = Astro.site ?? new URL(SITE.url);
@@ -47,7 +49,8 @@ const ogImageUrl = new URL(ogImage, baseUrl).toString();
     <meta name="theme-color" content="#1B1E23" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalUrl} />
+    {noIndex && <meta name="robots" content="noindex, nofollow, noarchive" />}
+    {!noIndex && <link rel="canonical" href={canonicalUrl} />}
     <link
       rel="alternate"
       type="application/rss+xml"
